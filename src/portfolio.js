@@ -517,7 +517,7 @@ const contactInfo = {
   number: "",
   email_address: "kuwarsatyam84@gmail.com",
   location: "Shirpur, Maharashtra, India (Available Remote Worldwide)",
-  roleSummary: "Full-Stack Developer, QA Engineer & Founder at Nineup Solutions",
+  roleSummary: "Full-Stack Developer at Nineup Solutions",
   availability: "Open for Freelance Projects & Full-Time Opportunities"
 };
 

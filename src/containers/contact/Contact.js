@@ -257,7 +257,7 @@ export default function Contact() {
                     </span>
                     <span className="contact-detail-value">
                       {contactInfo.roleSummary ||
-                        "Full-Stack Developer, QA Engineer & Founder at Nineup Solutions"}
+                        "Full-Stack Developer at Nineup Solutions"}
                     </span>
                   </div>
                 </div>
