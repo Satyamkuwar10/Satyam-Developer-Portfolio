@@ -9,9 +9,11 @@ import StyleContext from "../../contexts/StyleContext";
 
 export default function Skills() {
   const {isDark} = useContext(StyleContext);
+
   if (!skillsSection.display) {
     return null;
   }
+
   return (
     <div className={isDark ? "dark-mode main" : "main"} id="skills">
       <div className="skills-main-div">
@@ -23,7 +25,7 @@ export default function Skills() {
               <img
                 alt="Man Working"
                 src={require("../../assets/images/developerActivity.svg")}
-              ></img>
+              />
             )}
           </div>
         </Fade>
@@ -44,22 +46,6 @@ export default function Skills() {
               {skillsSection.subTitle}
             </p>
             <SoftwareSkill />
-            <div>
-              {skillsSection.skills.map((skills, i) => {
-                return (
-                  <p
-                    key={i}
-                    className={
-                      isDark
-                        ? "dark-mode subTitle skills-text"
-                        : "subTitle skills-text"
-                    }
-                  >
-                    {skills}
-                  </p>
-                );
-              })}
-            </div>
           </div>
         </Fade>
       </div>

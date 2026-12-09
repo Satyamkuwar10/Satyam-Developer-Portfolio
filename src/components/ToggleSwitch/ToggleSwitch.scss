@@ -1,109 +1,82 @@
-@import "../../_globalColor";
-
-.switch {
+.theme-toggle-btn {
   position: relative;
-  display: inline-block;
-  width: 50px;
-  height: 26px;
-}
-
-/* Fix visible slider checkbox */
-input {
-  transform: scale(0.5);
-}
-
-.slider {
-  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: $toggleSwitchSliderBG;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
-}
+  outline: none;
+  flex-shrink: 0;
 
-.slider::before {
-  position: absolute;
-  content: "";
-  height: 26px;
-  width: 28px;
-  left: 0;
-  bottom: 0;
-  background-color: $textColorDark;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
-}
-
-input:checked + .slider {
-  background-color: $toggleCheck;
-}
-
-input:focus + .slider {
-  box-shadow: $toggleCheck;
-}
-
-input:checked + .slider::before,
-input:checked + .slider > .emoji {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
-}
-
-/* Rounded sliders */
-.slider.round {
-  border-radius: 34px;
-  display: flex;
-  align-items: center;
-}
-
-.slider.round::before {
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-
-.slider::after {
-  display: inline;
-  position: absolute;
-  right: 9.3%;
-  bottom: 17.5%;
-}
-
-input:checked + .slider::after {
-  display: inline;
-  position: absolute;
-  right: 56.3%;
-  bottom: 14.5%;
-}
-
-.emoji {
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  margin-left: 2px;
-}
-
-@media all and (max-width: 786px) and (min-width: 425px) {
-  input:checked + .slider::after {
-    right: 60.3%;
-    bottom: 20.5%;
+  .theme-toggle-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 56px;
+    height: 30px;
+    padding: 3px;
+    border-radius: 999px;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, border-color 0.3s ease,
+      box-shadow 0.3s ease;
   }
-  .slider::after {
-    right: 15.3%;
-    bottom: 22.5%;
-  }
-}
 
-@media all and (max-width: 2560px) and (min-width: 1552px) {
-  .slider::after {
-    bottom: 12.5% !important;
+  .theme-toggle-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.3s ease, color 0.3s ease;
   }
-}
 
-@media all and (max-width: 1552px) and (min-width: 1440px) {
-  .slider::after {
-    bottom: 7.5% !important;
+  .theme-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Light Mode State */
+  &.light {
+    .theme-toggle-track {
+      background: rgba(108, 99, 255, 0.12);
+      border: 1px solid rgba(108, 99, 255, 0.28);
+    }
+
+    .theme-toggle-thumb {
+      transform: translateX(0);
+      background: #ffffff;
+      color: #f59e0b;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+
+    &:hover .theme-toggle-track {
+      border-color: #6c63ff;
+      box-shadow: 0 0 12px rgba(108, 99, 255, 0.25);
+    }
+  }
+
+  /* Dark Mode State */
+  &.dark {
+    .theme-toggle-track {
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.25);
+    }
+
+    .theme-toggle-thumb {
+      transform: translateX(26px);
+      background: linear-gradient(135deg, #6c63ff, #9333ea);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(139, 92, 246, 0.65);
+    }
+
+    &:hover .theme-toggle-track {
+      border-color: #c4b5fd;
+      box-shadow: 0 0 18px rgba(167, 139, 250, 0.45);
+    }
   }
 }

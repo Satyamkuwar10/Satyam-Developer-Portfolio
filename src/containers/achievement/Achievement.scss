@@ -1,34 +1,59 @@
 @import "../../_globalColor";
 
+.achievement-main-div {
+  width: 90%;
+  padding: 20px 10px;
+  margin: 0 auto;
+  margin-top: 2rem;
+  box-sizing: border-box;
+}
+
 .achievement-heading {
   font-size: 56px;
   font-weight: 400;
   line-height: normal;
-  margin: 0px;
-}
-.achievement-subtitle {
-  text-transform: uppercase;
-  margin: 0px;
-  margin-bottom: 50px;
-}
-.subTitle {
-  color: $subTitle;
+  margin: 0 0 12px 0;
 }
 
-/* Media Query */
+.achievement-subtitle {
+  text-transform: uppercase;
+  margin: 0 0 28px 0;
+}
+
+/* Side-by-Side 2-Column Grid Matching Website Containers */
+.achievement-cards-div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+/* Media Queries */
 @media (max-width: 1380px) {
   .achievement-heading {
     font-size: 40px;
   }
 }
-@media (max-width: 768px) {
+
+@media (max-width: 860px) {
+  .achievement-main-div {
+    width: 94%;
+  }
+
   .achievement-heading {
     font-size: 30px;
     text-align: center;
   }
+
   .achievement-subtitle {
-    font-size: 16px;
-    line-height: normal;
+    font-size: 15px;
     text-align: center;
+  }
+
+  .achievement-cards-div {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 }

@@ -4,28 +4,199 @@
   padding-left: 0;
   list-style: none;
   font-size: 3rem;
-  margin-bottom: 0px;
-  margin-top: 0px;
+  margin-bottom: 10px;
+  margin-top: 10px;
   text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
 }
 
 .software-skill-inline {
-  display: inline-block;
-  margin-right: 20px;
-  margin-bottom: 20px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  > i {
+    display: inline-block;
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+      filter 0.3s ease;
+  }
+
+  > p {
+    color: $subTitle;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 8px;
+    margin-bottom: 0;
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  /* Zoom-In Effect on Hover & Tap */
+  &:hover,
+  &:active {
+    > i {
+      transform: translateY(-6px) scale(1.26);
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18));
+    }
+
+    > p {
+      color: #1f2328;
+      font-weight: 600;
+      transform: translateY(-2px);
+    }
+  }
+
+  &.dark-mode:hover > p,
+  &.dark-mode:active > p {
+    color: #ffffff;
+  }
+
+  /* =========================================
+     Original Brand Colors for Tech Symbols
+     ========================================= */
+
+  /* HTML5 */
+  i.fa-html5 {
+    color: #e34f26;
+  }
+
+  /* CSS3 / Tailwind */
+  i.fa-css3-alt,
+  i.fa-css3 {
+    color: #1572b6;
+  }
+
+  /* Sass */
+  i.fa-sass {
+    color: #cc6699;
+  }
+
+  /* JavaScript / TypeScript */
+  i.fa-js,
+  i.fa-js-square {
+    color: #f7df1e;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.24));
+  }
+
+  /* React / Next.js */
+  i.fa-react {
+    color: #61dafb;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.16));
+  }
+
+  /* Node.js / Express */
+  i.fa-node,
+  i.fa-node-js {
+    color: #339933;
+  }
+
+  /* Java / Spring Boot */
+  i.fa-java {
+    color: #ed8b00;
+  }
+
+  /* Python (Dual Blue & Yellow Brand Gradient) */
+  i.fa-python {
+    color: #3776ab;
+    background: linear-gradient(135deg, #3776ab 48%, #ffd43b 52%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Swift */
+  i.fa-swift {
+    color: #f05138;
+  }
+
+  /* npm */
+  i.fa-npm {
+    color: #cb3837;
+  }
+
+  /* SQL / MongoDB Databases */
+  i.fa-database {
+    color: #00758f;
+  }
+
+  /* AWS Cloud */
+  i.fa-aws {
+    color: #ff9900;
+  }
+
+  /* Firebase */
+  i.fa-fire {
+    color: #ffa000;
+  }
+
+  /* Docker */
+  i.fa-docker {
+    color: #2496ed;
+  }
+
+  /* Git / CI-CD */
+  i.fa-git-alt,
+  i.fa-git {
+    color: #f05032;
+  }
+
+  /* GitHub */
+  i.fa-github {
+    color: #181717;
+  }
+
+  &.dark-mode i.fa-github {
+    color: #f0f6fc;
+  }
+
+  /* AI / ML & LLMs */
+  i.fa-brain {
+    color: #8b5cf6;
+  }
+
+  /* n8n & Workflow Automation */
+  i.fa-robot {
+    color: #ea4b71;
+  }
+
+  /* API & QA Testing */
+  i.fa-check-circle {
+    color: #10b981;
+  }
+
+  /* Figma */
+  i.fa-figma {
+    color: #f24e1e;
+  }
+
+  /* Linux */
+  i.fa-linux {
+    color: #fcc624;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  }
 }
 
-.software-skill-inline > i {
-  color: $subTitle;
-}
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .dev-icons {
+    font-size: 2.5rem;
+    gap: 12px;
+  }
 
-.software-skill-inline > i:hover {
-  color: $skillsColor;
-}
-.software-skill-inline > p {
-  color: $subTitle;
-  font-size: 10px;
-}
-.software-skill-inline > i:hover ~ p {
-  color: $skillsColor;
+  .software-skill-inline {
+    min-width: 62px;
+    padding: 6px 4px;
+
+    &:hover > i,
+    &:active > i {
+      transform: translateY(-4px) scale(1.18);
+    }
+  }
 }

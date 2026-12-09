@@ -1,84 +1,92 @@
-import React, {useState, createRef} from "react";
+import React from "react";
 import "./ExperienceCard.scss";
-import ColorThief from "colorthief";
 
-export default function ExperienceCard({cardInfo, isDark}) {
-  const [colorArrays, setColorArrays] = useState([]);
-  const imgRef = createRef();
-
-  function getColorArrays() {
-    const colorThief = new ColorThief();
-    setColorArrays(colorThief.getColor(imgRef.current));
-  }
-
-  function rgb(values) {
-    return typeof values === "undefined"
-      ? null
-      : "rgb(" + values.join(", ") + ")";
-  }
-
-  const GetDescBullets = ({descBullets, isDark}) => {
-    return descBullets
-      ? descBullets.map((item, i) => (
-          <li
-            key={i}
-            className={isDark ? "subTitle dark-mode-text" : "subTitle"}
-          >
-            {item}
-          </li>
-        ))
-      : null;
+export default function ExperienceCard({cardInfo, isDark, index = 0}) {
+  const updateSpotlight = (element, clientX, clientY) => {
+    const rect = element.getBoundingClientRect();
+    element.style.setProperty("--x", `${clientX - rect.left}px`);
+    element.style.setProperty("--y", `${clientY - rect.top}px`);
   };
 
+  const cardNumber = String(index + 1).padStart(2, "0");
+
   return (
-    <div className={isDark ? "experience-card-dark" : "experience-card"}>
-      <div style={{background: rgb(colorArrays)}} className="experience-banner">
-        <div className="experience-blurred_div"></div>
-        <div className="experience-div-company">
-          <h5 className="experience-text-company">{cardInfo.company}</h5>
+    <div
+      style={{animationDelay: `${0.12 + index * 0.16}s`}}
+      onMouseMove={e => updateSpotlight(e.currentTarget, e.clientX, e.clientY)}
+      onTouchMove={e => {
+        if (e.touches && e.touches[0]) {
+          updateSpotlight(
+            e.currentTarget,
+            e.touches[0].clientX,
+            e.touches[0].clientY
+          );
+        }
+      }}
+      className={
+        isDark ? "dark-mode exp-glow-card" : "exp-glow-card"
+      }
+    >
+      {/* Top Row: Company Emblem, Name & Duration Badge */}
+      <div className="exp-card-top">
+        <div className="exp-company-group">
+          {cardInfo.companylogo ? (
+            <img
+              className="exp-company-logo"
+              src={cardInfo.companylogo}
+              alt={cardInfo.company}
+            />
+          ) : (
+            <div className="exp-monogram-badge">
+              <span>{cardInfo.monogram || cardNumber}</span>
+            </div>
+          )}
+          <div className="exp-company-meta">
+            <h2 className="exp-company-name">{cardInfo.company}</h2>
+            {cardInfo.tagline && (
+              <span className="exp-tagline">{cardInfo.tagline}</span>
+            )}
+          </div>
         </div>
 
-        <img
-          crossOrigin={"anonymous"}
-          ref={imgRef}
-          className="experience-roundedimg"
-          src={cardInfo.companylogo}
-          alt={cardInfo.company}
-          onLoad={() => getColorArrays()}
-        />
+        <span className="exp-date-pill">{cardInfo.date}</span>
       </div>
-      <div className="experience-text-details">
-        <h5
-          className={
-            isDark
-              ? "experience-text-role dark-mode-text"
-              : "experience-text-role"
-          }
-        >
-          {cardInfo.role}
-        </h5>
-        <h5
-          className={
-            isDark
-              ? "experience-text-date dark-mode-text"
-              : "experience-text-date"
-          }
-        >
-          {cardInfo.date}
-        </h5>
-        <p
-          className={
-            isDark
-              ? "subTitle experience-text-desc dark-mode-text"
-              : "subTitle experience-text-desc"
-          }
-        >
-          {cardInfo.desc}
-        </p>
-        <ul>
-          <GetDescBullets descBullets={cardInfo.descBullets} isDark={isDark} />
-        </ul>
+
+      {/* Role Title Badge */}
+      <div className="exp-role-row">
+        <span className="exp-role-badge">
+          <i className="fas fa-laptop-code"></i> {cardInfo.role}
+        </span>
       </div>
+
+      {/* Overview Summary */}
+      <p className="exp-summary-text">{cardInfo.desc}</p>
+
+      {/* Key Responsibilities List */}
+      {cardInfo.descBullets && cardInfo.descBullets.length > 0 && (
+        <div className="exp-bullets-container">
+          {cardInfo.descBullets.map((item, i) => (
+            <div key={i} className="exp-bullet-pill">
+              <span className="exp-bullet-dot"></span>
+              <span className="exp-bullet-text">{item}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Bottom Tech Stack Footer */}
+      {cardInfo.techHighlights && cardInfo.techHighlights.length > 0 && (
+        <div className="exp-card-footer">
+          <div className="exp-tech-tags">
+            {cardInfo.techHighlights.map((tech, idx) => (
+              <span key={idx} className="exp-tech-chip">
+                {tech}
+              </span>
+            ))}
+          </div>
+          <div className="exp-glow-line"></div>
+        </div>
+      )}
     </div>
   );
 }
