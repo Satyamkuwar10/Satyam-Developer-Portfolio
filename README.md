@@ -1,5 +1,7 @@
 # Satyam Kuwar — Personal Developer Portfolio ⚡️
 
+Live - https://satyam-dev-portfolio-one.vercel.app/
+
 [![GitHub](https://img.shields.io/badge/GitHub-Satyamkuwar10-181717?style=for-the-badge&logo=github)](https://github.com/Satyamkuwar10)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Satyam%20Kuwar-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/satyamkuwar/)
 [![X](https://img.shields.io/badge/X-@SATYAMKUWAR10-000000?style=for-the-badge&logo=x)](https://x.com/SATYAMKUWAR10)
